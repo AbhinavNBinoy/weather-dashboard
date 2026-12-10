@@ -29,5 +29,15 @@ def search():
     return f"You searched for {city}"
 
 
+@app.route("/weather/<city>")
+def weather(city):
+    return f"Weather for {city.title()} coming soon."
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return "Oops! That page doesn't exist.", 404
+
+
 if __name__ == "__main__":
     app.run(debug=True)
