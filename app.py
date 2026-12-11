@@ -1,11 +1,12 @@
-from flask import Flask,request
+from flask import Flask, request, render_template
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    return "Hello, Abhinav!"
+    cities = ["Kochi", "Chennai", "Mumbai", "Delhi", "Bengaluru",'Kolkata']
+    return render_template("index.html", cities=cities)
 
 
 @app.route("/about")
@@ -31,7 +32,7 @@ def search():
 
 @app.route("/weather/<city>")
 def weather(city):
-    return f"Weather for {city.title()} coming soon."
+    return render_template("weather.html", city=city.title(), temp=25)
 
 
 @app.errorhandler(404)

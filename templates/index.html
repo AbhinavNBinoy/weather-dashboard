@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Weather Dashboard</title>
+</head>
+<body>
+    <h1>Weather Dashboard</h1>
+    <p>Pick a city:</p>
+    <ul>
+        {% for city in cities %}
+        <li><a href="/weather/{{ city }}">{{ city }}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
