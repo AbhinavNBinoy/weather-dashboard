@@ -189,3 +189,45 @@ button:hover {
     padding: 12px 6px;
     text-align: center;
 }
+.not-found {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.error-code {
+    font-size: 72px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0;
+}
+
+.home-button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 12px 20px;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.home-button:hover {
+    opacity: 0.9;
+}
+@media (max-width: 600px) {
+    .search-form {
+        flex-direction: column;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .forecast {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .big-temp {
+        font-size: 40px;
+    }
+}
