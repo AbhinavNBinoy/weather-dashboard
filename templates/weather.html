@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ weather.city }} - Weather dashboard{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{{ url_for('home') }}">&larr; Back to search</a>
+
+<section class="current-card">
+    <div>
+        <p class="label">Current weather</p>
+        <h1>{{ weather.city }}, {{ weather.country }}</h1>
+        <p class="label">{{ weather.condition }}</p>
+    </div>
+    <div class="big-temp">{{ weather.temp }}°C</div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <p class="label">Humidity</p>
+        <p class="value">{{ weather.humidity }}%</p>
+    </div>
+    <div class="stat">
+        <p class="label">Wind</p>
+        <p class="value">{{ weather.wind }} km/h</p>
+    </div>
+    <div class="stat">
+        <p class="label">Feels like</p>
+        <p class="value">{{ weather.feels_like }}°C</p>
+    </div>
+</section>
+
+<h2>5-day forecast</h2>
+<section class="forecast">
+    {% for day in weather.forecast %}
+    <div class="forecast-day">
+        <p class="label">{{ day.day }}</p>
+        <p class="value">{{ day.temp }}°</p>
+        <p class="label">{{ day.condition }}</p>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

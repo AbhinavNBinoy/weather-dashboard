@@ -1,16 +1,17 @@
-from flask import Flask,request
+from flask import Flask, request, render_template
 
 app = Flask(__name__)
 
 
 @app.route("/")
 def home():
-    return "Hello, Abhinav!"
+    cities = ["Kochi", "Chennai", "Mumbai", "Delhi", "Bengaluru",'Kolkata']
+    return render_template("index.html", cities=cities)
 
 
 @app.route("/about")
 def about():
-    return "This is my weather dashboard."
+    return render_template("about.html")
 
 
 @app.route("/hello/<name>")
@@ -31,12 +32,28 @@ def search():
 
 @app.route("/weather/<city>")
 def weather(city):
-    return f"Weather for {city.title()} coming soon."
+    data = {
+        "city": city.title(),
+        "country": "India",
+        "temp": 31,
+        "condition": "Partly cloudy",
+        "humidity": 74,
+        "wind": 12,
+        "feels_like": 35,
+        "forecast": [
+            {"day": "Sat", "temp": 32, "condition": "Sunny"},
+            {"day": "Sun", "temp": 29, "condition": "Rain"},
+            {"day": "Mon", "temp": 28, "condition": "Rain"},
+            {"day": "Tue", "temp": 30, "condition": "Cloudy"},
+            {"day": "Wed", "temp": 32, "condition": "Sunny"},
+        ],
+    }
+    return render_template("weather.html", weather=data)
 
 
 @app.errorhandler(404)
 def page_not_found(error):
-    return "Oops! That page doesn't exist.", 404
+    return render_template("404.html"), 404
 
 
 if __name__ == "__main__":
