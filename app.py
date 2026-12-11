@@ -11,7 +11,7 @@ def home():
 
 @app.route("/about")
 def about():
-    return "This is my weather dashboard."
+    return render_template("about.html")
 
 
 @app.route("/hello/<name>")
@@ -32,7 +32,23 @@ def search():
 
 @app.route("/weather/<city>")
 def weather(city):
-    return render_template("weather.html", city=city.title(), temp=25)
+    data = {
+        "city": city.title(),
+        "country": "India",
+        "temp": 31,
+        "condition": "Partly cloudy",
+        "humidity": 74,
+        "wind": 12,
+        "feels_like": 35,
+        "forecast": [
+            {"day": "Sat", "temp": 32, "condition": "Sunny"},
+            {"day": "Sun", "temp": 29, "condition": "Rain"},
+            {"day": "Mon", "temp": 28, "condition": "Rain"},
+            {"day": "Tue", "temp": 30, "condition": "Cloudy"},
+            {"day": "Wed", "temp": 32, "condition": "Sunny"},
+        ],
+    }
+    return render_template("weather.html", weather=data)
 
 
 @app.errorhandler(404)

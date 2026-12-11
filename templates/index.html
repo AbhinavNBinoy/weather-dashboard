@@ -1,17 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Weather Dashboard</title>
-</head>
-<body>
-    <h1>Weather Dashboard</h1>
-    <p>Pick a city:</p>
-    <ul>
-        {% for city in cities %}
-        <li><a href="/weather/{{ city }}">{{ city }}</a></li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Home - Weather dashboard{% endblock %}
+
+{% block content %}
+<h1>Check the weather</h1>
+<p class="subtitle">Search for a city to see its current conditions.</p>
+
+<form class="search-form" action="{{ url_for('search') }}" method="get">
+    <input type="text" name="city" placeholder="Enter a city, for example Kochi" required>
+    <button type="submit">Search</button>
+</form>
+
+<h2>Popular cities</h2>
+<ul class="city-list">
+    {% for city in cities %}
+    <li><a href="{{ url_for('weather', city=city) }}">{{ city }}</a></li>
+    {% endfor %}
+</ul>
+{% endblock %}
