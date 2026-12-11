@@ -79,3 +79,113 @@ h1, h2 {
     color: var(--muted);
     margin: 0;
 }
+.search-form {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0 32px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.search-form input:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.city-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.city-list a {
+    display: block;
+    padding: 8px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.city-list a:hover {
+    background: var(--accent-light);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+
+.current-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px;
+    background: var(--accent-light);
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.big-temp {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.value {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.forecast-day {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 6px;
+    text-align: center;
+}
