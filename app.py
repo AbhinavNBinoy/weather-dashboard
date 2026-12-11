@@ -53,7 +53,7 @@ def weather(city):
 
 @app.errorhandler(404)
 def page_not_found(error):
-    return "Oops! That page doesn't exist.", 404
+    return render_template("404.html"), 404
 
 
 if __name__ == "__main__":

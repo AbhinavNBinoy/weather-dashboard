@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found - Weather dashboard{% endblock %}
+
+{% block content %}
+<div class="not-found">
+    <p class="error-code">404</p>
+    <h1>Page not found</h1>
+    <p class="subtitle">The page you're looking for doesn't exist or may have moved.</p>
+    <a class="home-button" href="{{ url_for('home') }}">Back to home</a>
+</div>
+{% endblock %}
