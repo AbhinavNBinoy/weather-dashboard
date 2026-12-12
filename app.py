@@ -1,5 +1,4 @@
-from flask import Flask, request, render_template
-
+from flask import Flask, request, render_template, redirect, url_for
 app = Flask(__name__)
 
 
@@ -24,10 +23,12 @@ def add(a,b):
     return str(c)
 
 
-@app.route("/search")
+@app.route("/search", methods=["POST"])
 def search():
-    city = request.args.get("city", "nobody")
-    return f"You searched for {city}"
+    city = request.form.get("city", "").strip()
+    if not city:
+        return redirect(url_for("home"))
+    return redirect(url_for("weather", city=city))
 
 
 @app.route("/weather/<city>")
