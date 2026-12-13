@@ -1,5 +1,6 @@
-from flask import Flask, request, render_template, redirect, url_for
+from flask import Flask, request, render_template, redirect, url_for, flash
 app = Flask(__name__)
+app.secret_key = "dev-only-change-me"
 
 
 @app.route("/")
@@ -27,6 +28,7 @@ def add(a,b):
 def search():
     city = request.form.get("city", "").strip()
     if not city:
+        flash("Please enter a city name.", "error")
         return redirect(url_for("home"))
     return redirect(url_for("weather", city=city))
 
