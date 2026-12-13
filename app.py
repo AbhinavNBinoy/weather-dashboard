@@ -1,6 +1,11 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from flask import Flask, request, render_template, redirect, url_for, flash
 app = Flask(__name__)
-app.secret_key = "dev-only-change-me"
+app.secret_key = os.getenv("SECRET_KEY", "dev-only-change-me")
 
 
 @app.route("/")
