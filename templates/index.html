@@ -6,7 +6,7 @@
 <h1>Check the weather</h1>
 <p class="subtitle">Search for a city to see its current conditions.</p>
 
-<form class="search-form" action="{{ url_for('search') }}" method="get">
+<form class="search-form" action="{{ url_for('search') }}" method="post">    
     <input type="text" name="city" placeholder="Enter a city, for example Kochi" required>
     <button type="submit">Search</button>
 </form>
