@@ -225,6 +225,15 @@ button:hover {
     color: #991b1b;
     border: 1px solid #fecaca;
 }
+.toggle-button {
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 14px;
+    margin-left: 12px;
+    margin-bottom: 16px;
+}
 @media (max-width: 600px) {
     .search-form {
         flex-direction: column;

@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from weather_service import get_coordinates, get_weather, WeatherError
+from flask import Flask, request, render_template, redirect, url_for, flash, jsonify
 
 load_dotenv()
 
@@ -57,7 +58,16 @@ def weather(city):
 @app.errorhandler(404)
 def page_not_found(error):
     return render_template("404.html"), 404
-
+@app.route("/api/weather/<city>")
+def api_weather(city):
+    try:
+        location = get_coordinates(city)
+        if location is None:
+            return jsonify({"error": f"City '{city}' not found"}), 404
+        data = get_weather(location)
+    except WeatherError as exc:
+        return jsonify({"error": str(exc)}), 502
+    return jsonify(data)
 
 if __name__ == "__main__":
     app.run(debug=True)
