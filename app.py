@@ -1,6 +1,12 @@
+import os
+from dotenv import load_dotenv
+from weather_service import get_coordinates, get_weather, WeatherError
+
+load_dotenv()
+
 from flask import Flask, request, render_template, redirect, url_for, flash
 app = Flask(__name__)
-app.secret_key = "dev-only-change-me"
+app.secret_key = os.getenv("SECRET_KEY", "dev-only-change-me")
 
 
 @app.route("/")
@@ -35,22 +41,16 @@ def search():
 
 @app.route("/weather/<city>")
 def weather(city):
-    data = {
-        "city": city.title(),
-        "country": "India",
-        "temp": 31,
-        "condition": "Partly cloudy",
-        "humidity": 74,
-        "wind": 12,
-        "feels_like": 35,
-        "forecast": [
-            {"day": "Sat", "temp": 32, "condition": "Sunny"},
-            {"day": "Sun", "temp": 29, "condition": "Rain"},
-            {"day": "Mon", "temp": 28, "condition": "Rain"},
-            {"day": "Tue", "temp": 30, "condition": "Cloudy"},
-            {"day": "Wed", "temp": 32, "condition": "Sunny"},
-        ],
-    }
+    try:
+        location = get_coordinates(city)
+        if location is None:
+            flash(f"Couldn't find a city called '{city}'. Check the spelling and try again.", "error")
+            return redirect(url_for("home"))
+        data = get_weather(location)
+    except WeatherError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("home"))
+
     return render_template("weather.html", weather=data)
 
 
