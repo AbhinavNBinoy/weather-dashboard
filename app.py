@@ -1,3 +1,4 @@
+"""Weather dashboard: a small Flask app that shows current weather and a forecast."""
 import os
 from dotenv import load_dotenv
 from weather_service import get_coordinates, get_weather, WeatherError
@@ -7,7 +8,9 @@ load_dotenv()
 
 from flask import Flask, request, render_template, redirect, url_for, flash
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY", "dev-only-change-me")
+app.secret_key = os.getenv("SECRET_KEY")
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY is not set. Copy .env.example to .env and fill it in.")
 
 
 @app.route("/")
